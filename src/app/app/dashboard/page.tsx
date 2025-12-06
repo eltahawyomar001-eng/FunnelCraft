@@ -31,17 +31,17 @@ export default async function DashboardPage() {
   const totalProjects = projects.length;
   const activeProjects = projects.filter((p: ProjectWithRelations) => p.status === 'active').length;
   
-  // Calculate total funnel value (sum of last stage values)
+  // Calculate total conversions (sum of last stage conversions)
   const totalConversions = projects.reduce((sum: number, p: ProjectWithRelations) => {
     const lastStage = p.funnelStages[p.funnelStages.length - 1];
-    return sum + (lastStage?.value || 0);
+    return sum + (lastStage?.conversions || 0);
   }, 0);
 
   // Get all tasks
   const allTasks: TaskWithProject[] = projects.flatMap((p: ProjectWithRelations) => 
     p.tasks.map((t: Task) => ({ ...t, projectName: p.name }))
   );
-  const pendingTasks = allTasks.filter((t: TaskWithProject) => t.status !== 'done');
+  const pendingTasks = allTasks.filter((t: TaskWithProject) => t.status !== 'completed');
   const upcomingTasks = pendingTasks.slice(0, 5);
 
   const metrics = [
@@ -69,7 +69,7 @@ export default async function DashboardPage() {
     {
       name: 'Pending Tasks',
       value: pendingTasks.length.toString(),
-      change: `${allTasks.filter((t: TaskWithProject) => t.status === 'done').length} completed`,
+      change: `${allTasks.filter((t: TaskWithProject) => t.status === 'completed').length} completed`,
       trend: 'neutral' as const,
       color: 'amber',
     },
@@ -83,7 +83,7 @@ export default async function DashboardPage() {
     stages: p.funnelStages.length,
     tasks: p.tasks.length,
     progress: p.funnelStages.length > 0 
-      ? Math.round((p.funnelStages.filter((s: FunnelStage) => s.value > 0).length / p.funnelStages.length) * 100)
+      ? Math.round((p.funnelStages.filter((s: FunnelStage) => s.visitors > 0).length / p.funnelStages.length) * 100)
       : 0,
   }));
 

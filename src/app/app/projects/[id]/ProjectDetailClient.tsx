@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 
-interface ProjectData {
+export interface ProjectData {
   id: string;
   name: string;
   client: string;
@@ -14,7 +14,7 @@ interface ProjectData {
   updatedAt: string;
 }
 
-interface StageData {
+export interface StageData {
   id: string;
   name: string;
   visitors: number;
@@ -24,7 +24,7 @@ interface StageData {
   color: string;
 }
 
-interface TaskData {
+export interface TaskData {
   id: string;
   title: string;
   description: string;
@@ -33,7 +33,7 @@ interface TaskData {
   dueDate: string | null;
 }
 
-interface ProjectDetailClientProps {
+export interface ProjectDetailClientProps {
   project: ProjectData;
   stages: StageData[];
   tasks: TaskData[];

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 
-interface ProjectData {
+export interface ProjectData {
   id: string;
   name: string;
   client: string;
@@ -14,7 +14,7 @@ interface ProjectData {
   color: string;
 }
 
-interface ProjectsClientProps {
+export interface ProjectsClientProps {
   projects: ProjectData[];
   stats: {
     total: number;

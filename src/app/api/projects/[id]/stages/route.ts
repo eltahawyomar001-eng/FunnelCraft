@@ -65,7 +65,8 @@ export async function POST(request: Request, { params }: RouteParams) {
         name,
         color: color || 'gray',
         order: (lastStage?.order ?? -1) + 1,
-        value: 0,
+        visitors: 0,
+        conversions: 0,
         projectId,
       },
     });
@@ -85,7 +86,7 @@ export async function PATCH(request: Request, { params }: RouteParams) {
 
     const { id: projectId } = await params;
     const body = await request.json();
-    const { stages } = body; // Array of { id, value, name?, color?, order? }
+    const { stages } = body; // Array of { id, visitors, conversions, name?, color?, order? }
 
     if (!stages || !Array.isArray(stages)) {
       return badRequestResponse('Stages array is required');
@@ -95,11 +96,12 @@ export async function PATCH(request: Request, { params }: RouteParams) {
     if (!project) return notFoundResponse('Project not found');
 
     // Update each stage
-    const updatePromises = stages.map((stage: { id: string; value?: number; name?: string; color?: string; order?: number }) =>
+    const updatePromises = stages.map((stage: { id: string; visitors?: number; conversions?: number; name?: string; color?: string; order?: number }) =>
       prisma.funnelStage.update({
         where: { id: stage.id },
         data: {
-          ...(stage.value !== undefined && { value: stage.value }),
+          ...(stage.visitors !== undefined && { visitors: stage.visitors }),
+          ...(stage.conversions !== undefined && { conversions: stage.conversions }),
           ...(stage.name && { name: stage.name }),
           ...(stage.color && { color: stage.color }),
           ...(stage.order !== undefined && { order: stage.order }),

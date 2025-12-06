@@ -85,13 +85,14 @@ model Project {
 }
 
 model FunnelStage {
-  id        String   @id @default(cuid())
-  name      String
-  order     Int
-  value     Int      @default(0)  // Number of leads/visitors at this stage
-  color     String   @default("gray")
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          String   @id @default(cuid())
+  name        String
+  order       Int
+  visitors    Int      @default(0)  // Number of visitors at this stage
+  conversions Int      @default(0)  // Number that converted to next stage
+  color       String   @default("gray")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   projectId String
   project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
@@ -103,7 +104,7 @@ model Task {
   id          String   @id @default(cuid())
   title       String
   description String?
-  status      String   @default("todo") // todo, in-progress, done
+  status      String   @default("pending") // pending, in-progress, completed
   priority    String   @default("medium") // low, medium, high
   dueDate     DateTime?
   createdAt   DateTime @default(now())

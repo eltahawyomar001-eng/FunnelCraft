@@ -49,11 +49,11 @@ export async function POST(request: Request) {
         // Create default funnel stages
         funnelStages: {
           create: [
-            { name: 'Awareness', order: 0, value: 0, color: 'blue' },
-            { name: 'Interest', order: 1, value: 0, color: 'indigo' },
-            { name: 'Consideration', order: 2, value: 0, color: 'violet' },
-            { name: 'Intent', order: 3, value: 0, color: 'purple' },
-            { name: 'Conversion', order: 4, value: 0, color: 'green' },
+            { name: 'Awareness', order: 0, visitors: 0, conversions: 0, color: 'blue' },
+            { name: 'Interest', order: 1, visitors: 0, conversions: 0, color: 'indigo' },
+            { name: 'Consideration', order: 2, visitors: 0, conversions: 0, color: 'violet' },
+            { name: 'Intent', order: 3, visitors: 0, conversions: 0, color: 'purple' },
+            { name: 'Conversion', order: 4, visitors: 0, conversions: 0, color: 'green' },
           ],
         },
       },
