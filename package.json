@@ -1,0 +1,52 @@
+{
+  "name": "funnelcraft",
+  "version": "1.0.0",
+  "description": "Modern funnel tracking platform for freelancers & agencies",
+  "author": "Omar Eltahawy",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eltahawyomar001-eng/FunnelCraft.git"
+  },
+  "keywords": [
+    "funnel",
+    "tracking",
+    "analytics",
+    "saas",
+    "nextjs",
+    "typescript",
+    "prisma"
+  ],
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "start": "next start",
+    "lint": "next lint",
+    "postinstall": "prisma generate",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@auth/prisma-adapter": "^2.11.1",
+    "@prisma/client": "^5.22.0",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.2.3",
+    "next": "^16.0.7",
+    "next-auth": "^5.0.0-beta.30",
+    "prisma": "^5.22.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.17",
+    "@types/bcryptjs": "^2.4.6",
+    "autoprefixer": "^10.4.22",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.17"
+  }
+}
